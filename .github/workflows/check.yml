@@ -1,4 +1,4 @@
-name: Check multilingual portfolio
+name: Build deployment package
 on:
   push:
   pull_request:
@@ -21,3 +21,9 @@ jobs:
       - run: node --test
       - run: node scripts/build.mjs --domain nkovacevic.rs
       - run: node scripts/build.mjs --domain nkovacevic.com
+      - name: Upload deployment package
+        uses: actions/upload-artifact@v7
+        with:
+          name: portfolio-static
+          path: dist/
+          if-no-files-found: error
