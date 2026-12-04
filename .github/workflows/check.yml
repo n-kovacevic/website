@@ -1,0 +1,23 @@
+name: Check multilingual portfolio
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node --check site.js
+      - run: node --check locale.js
+      - run: node --test
+      - run: node scripts/build.mjs --domain nkovacevic.rs
+      - run: node scripts/build.mjs --domain nkovacevic.com

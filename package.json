@@ -1,45 +1,12 @@
 {
-  "name": "nkg5.github.io",
-  "version": "4.0.0",
-  "description": "4th version of my website\u001b[H",
-  "main": "index.js",
+  "name": "nikola-kovacevic-portfolio",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
   "scripts": {
-    "main": "grunt",
-    "build": "grunt build"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nkg5/nkg5.github.io.git"
-  },
-  "keywords": [
-    "website",
-    "nkg5",
-    "nikola",
-    "kovacevic",
-    "html",
-    "css",
-    "javascript",
-    "angular.js",
-    "webdesign"
-  ],
-  "author": "Nikola Kovačević (nkg5)",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/nkg5/nkg5.github.io/issues"
-  },
-  "homepage": "https://github.com/nkg5/nkg5.github.io#readme",
-  "devDependencies": {
-    "grunt": "^1.0.4",
-    "grunt-cli": "^1.3.2",
-    "grunt-contrib-clean": "^1.1.0",
-    "grunt-contrib-connect": "^1.0.2",
-    "grunt-contrib-copy": "^1.0.0",
-    "grunt-contrib-cssmin": "^2.2.1",
-    "grunt-contrib-pug": "^3.0.0",
-    "grunt-contrib-sass": "^1.0.0",
-    "grunt-contrib-symlink": "^1.0.0",
-    "grunt-contrib-uglify": "^3.4.0",
-    "grunt-contrib-watch": "^1.1.0",
-    "grunt-postcss": "^0.9.0"
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "node --check site.js && node --check locale.js && node --test"
   }
 }
