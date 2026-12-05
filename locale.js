@@ -8,7 +8,7 @@
   }[location.hostname.replace(/^www\./, '')];
   if (!language || document.documentElement.lang === language) return;
   const route = language === 'en' ? 'en' : 'sr';
-  const target = new URL(`./${route}/`, location.href);
+  const target = new URL(`./${route}/index.html`, location.href);
   target.search = location.search;
   target.hash = location.hash;
   location.replace(target.href);

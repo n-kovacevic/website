@@ -28,8 +28,8 @@ test('one CloudFront distribution routes each domain before cache lookup', () =>
 
 test('browser fallback honors domain defaults and explicit language choices', () => {
   for (const [host, pathname, language, expected] of [
-    ['nkovacevic.com', '/', 'sr-Latn', 'https://nkovacevic.com/en/?ref=test#projects'],
-    ['www.nkovacevic.rs', '/', 'en', 'https://www.nkovacevic.rs/sr/?ref=test#projects'],
+    ['nkovacevic.com', '/', 'sr-Latn', 'https://nkovacevic.com/en/index.html?ref=test#projects'],
+    ['www.nkovacevic.rs', '/', 'en', 'https://www.nkovacevic.rs/sr/index.html?ref=test#projects'],
     ['nkovacevic.com', '/', 'en', undefined],
     ['nkovacevic.rs', '/en/', 'en', undefined],
     ['nkovacevic.com', '/sr/index.html', 'sr-Latn', undefined],

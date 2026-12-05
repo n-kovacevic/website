@@ -3,8 +3,8 @@
 Ovo je glavni repozitorijum portfolija za [nkovacevic.rs](https://nkovacevic.rs/)
 i [nkovacevic.com](https://nkovacevic.com/). Oba domena koriste isti statički
 paket. Početna stranica na `.rs` prikazuje srpski, a na `.com` engleski.
-Putanje `/sr/` i `/en/` rade na oba domena, a promena jezika zadržava
-trenutnu sekciju stranice.
+Putanje `/sr/index.html` i `/en/index.html` rade na oba domena, a promena
+jezika zadržava trenutnu sekciju stranice.
 
 ## Lokalni rad
 
@@ -18,7 +18,7 @@ python3 -m http.server 8000 --directory dist --bind 127.0.0.1
 ```
 
 Otvorite [lokalni pregled](http://127.0.0.1:8000/). Početna stranica je na
-engleskom, dok `/sr/` otvara srpsku verziju. Komanda
+engleskom, dok `/sr/index.html` otvara srpsku verziju. Komanda
 `node scripts/build.mjs --domain nkovacevic.rs` postavlja srpski kao
 podrazumevani jezik za lokalni pregled. Oba builda uključuju oba jezika.
 
@@ -58,7 +58,7 @@ izuzet iz Git repozitorijuma. AWS objava je zaseban korak.
    jer resursi zadržavaju ista imena.
 
 CloudFront bira početnu stranicu, `robots.txt` i `sitemap.xml` prema domenu
-pre provere keša. Putanje `/sr/` i `/en/` uvek biraju traženi jezik.
+pre provere keša. CloudFront podržava i kraće putanje `/sr/` i `/en/`.
 Generisani HTML omogućava čitanje sadržaja i promenu jezika i bez
 JavaScript-a. Na hostingu bez pravila za izbor jezika prema domenu,
 `locale.js` služi kao rezervni mehanizam.

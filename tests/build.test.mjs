@@ -17,6 +17,9 @@ for (const [domain, expected] of [['nkovacevic.rs', 'sr-Latn'], ['nkovacevic.com
       const directory = path.join(output, route);
       const html = await readFile(path.join(directory, 'index.html'), 'utf8');
       const english = route ? route === 'en' : expected === 'en';
+      const switchUrl = html.match(/class="locale" href="([^"]+)"/)[1];
+      const currentUrl = `https://${domain}/${route ? `${route}/index.html` : ''}`;
+      assert.equal(new URL(switchUrl, currentUrl).pathname, english ? '/sr/index.html' : '/en/index.html');
       assert.doesNotMatch(html, /\{\{|undefined/);
       assert.ok(html.includes(english ? 'Open source contributions' : 'Open source doprinosi'));
       assert.ok(html.includes(english ? 'Email address copied.' : 'Imejl adresa je kopirana.'));
@@ -53,19 +56,19 @@ test('reject unsupported domains before writing output', async () => {
 
 test('switching language preserves the section and works without clipboard support', async () => {
   const source = await readFile(path.join(root, 'site.js'), 'utf8');
-  let href = '../en/';
+  let href = '../en/index.html';
   const localeLink = { getAttribute: () => href, set href(value) { href = value; } };
   const events = {};
-  const location = { href: 'https://nkovacevic.rs/sr/#projects', hash: '#projects' };
+  const location = { href: 'https://nkovacevic.rs/sr/index.html#projects', hash: '#projects' };
   vm.runInNewContext(source, {
     document: { querySelector: (selector) => selector === '.locale' ? localeLink : { hidden: true } },
     navigator: {}, location, URL,
     window: { addEventListener: (event, callback) => { events[event] = callback; } }
   });
-  assert.equal(href, 'https://nkovacevic.rs/en/#projects');
+  assert.equal(href, 'https://nkovacevic.rs/en/index.html#projects');
   location.hash = '#contact';
   events.hashchange();
-  assert.equal(href, 'https://nkovacevic.rs/en/#contact');
+  assert.equal(href, 'https://nkovacevic.rs/en/index.html#contact');
 });
 
 test('clipboard success and failure use the rendered language', async () => {

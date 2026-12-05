@@ -34,7 +34,7 @@ export async function build({ domain = 'nkovacevic.com', output = path.join(root
       ...translations[locale],
       canonical: locale === 'sr' ? 'https://nkovacevic.rs/' : 'https://nkovacevic.com/',
       assetPrefix: route ? '../' : '',
-      switchHref: `${route ? '../' : ''}${other}/`
+      switchHref: `${route ? '../' : ''}${other}/index.html`
     };
     const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
       if (!Object.hasOwn(values, key) || typeof values[key] !== 'string') {
