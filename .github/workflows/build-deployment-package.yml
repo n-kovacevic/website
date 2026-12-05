@@ -1,0 +1,29 @@
+name: Build deployment package
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node --check site.js
+      - run: node --check locale.js
+      - run: node --test
+      - run: node scripts/build.mjs --domain nkovacevic.rs
+      - run: node scripts/build.mjs --domain nkovacevic.com
+      - name: Upload deployment package
+        uses: actions/upload-artifact@v7
+        with:
+          name: portfolio-static
+          path: dist/
+          if-no-files-found: error

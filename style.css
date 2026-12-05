@@ -1,750 +1,150 @@
-/*! normalize.css v4.1.1 | MIT License | github.com/necolas/normalize.css */
-/**
- * 1. Change the default font family in all browsers (opinionated).
- * 2. Prevent adjustments of font size after orientation changes in IE and iOS.
- */
-html {
-  font-family: sans-serif;
-  /* 1 */
-  -ms-text-size-adjust: 100%;
-  /* 2 */
-  -webkit-text-size-adjust: 100%;
-  /* 2 */ }
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #171819;
+  background: #f7f7f4;
+  --accent: #294bdc;
+  --muted: #555960;
+  --line: #d9dad6;
+}
 
-/**
- * Remove the margin in all browsers (opinionated).
- */
-body {
-  margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+.skip { position: absolute; z-index: 1; left: 1rem; top: 1rem; padding: .5rem; background: white; }
+.skip:not(:focus) { clip-path: inset(50%); }
+header { border-bottom: 1px solid var(--line); }
+.bar, nav, .links, .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.bar { justify-content: space-between; min-height: 4.5rem; padding-block: .75rem; }
+.brand { font-size: 1.5rem; font-weight: 900; letter-spacing: -.08em; }
+.brand-dot { color: var(--accent); }
+nav { font-size: .9rem; font-weight: 650; }
+nav a, .brand { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.locale { border: 1px solid var(--line); padding: .3rem .75rem; border-radius: .3rem; }
+.hero { padding-block: clamp(2rem, 5vw, 4.5rem); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 32%);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.eyebrow, .card small {
+  color: var(--accent);
+  font: 700 .76rem/1.4 ui-monospace, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+h1, h2 { line-height: 1; font-weight: 800; margin: 0; }
+h1 { font-size: clamp(2.55rem, 7.2vw, 6.7rem); letter-spacing: -.075em; overflow-wrap: anywhere; }
+h2 { font-size: clamp(2.15rem, 5vw, 4rem); letter-spacing: -.065em; }
+.lede { margin-block: 1rem .25rem; font-size: clamp(1.15rem, 2.3vw, 1.55rem); font-weight: 650; }
+.intro { color: var(--muted); max-width: 57ch; }
+.intro { margin-block: 0 1.5rem; }
+.hero-actions { gap: .75rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--accent);
+  border-radius: .25rem;
+  background: var(--accent);
+  color: white;
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { background: #1836b1; color: white; }
+.button-outline { background: white; color: var(--accent); }
+.portrait-panel {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: .4rem;
+  background: #e6eaff;
+}
+.portrait { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+section { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 5rem); }
+.about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem 3rem; }
+.about-details { margin: 0; }
+.about-details > div + div { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.about-details dt { font-size: .9rem; font-weight: 750; }
+.about-details dd { margin: .2rem 0 0; color: var(--muted); }
+.cards, .links { list-style: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-block: 2rem 0; }
+.card { display: block; height: 100%; border: 1px solid var(--line); border-radius: .4rem; overflow: hidden; background: white; text-decoration: none; }
+.card:hover { border-color: var(--accent); }
+.project-image { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #e7ebfa; }
+.project-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.cards li:nth-child(even) .project-image { background: #ebe9e2; }
+.card span { display: flex; align-items: baseline; gap: .75rem; padding: 1rem; font-weight: 700; }
+.card span::after { margin-inline-start: auto; content: '↗' / ''; }
+.contact { background: #e6eaff; }
+.contact a { color: #1f3bc2; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); padding-block: 1rem; color: var(--muted); font-size: .9rem; }
 
-/* HTML5 display definitions
-   ========================================================================== */
-/**
- * Add the correct display in IE 9-.
- * 1. Add the correct display in Edge, IE, and Firefox.
- * 2. Add the correct display in IE.
- */
-article,
-aside,
-details,
-figcaption,
-figure,
-footer,
-header,
-main,
-menu,
-nav,
-section,
-summary {
-  /* 1 */
-  display: block; }
+@media (max-width: 44rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .bar, nav { column-gap: .85rem; }
+  .hero-grid, .about .wrap, .cards { grid-template-columns: 1fr; }
+  .portrait-panel { width: min(100%, 16rem); }
+}
 
-/**
- * Add the correct display in IE 9-.
- */
-audio,
-canvas,
-progress,
-video {
-  display: inline-block; }
-
-/**
- * Add the correct display in iOS 4-7.
- */
-audio:not([controls]) {
-  display: none;
-  height: 0; }
-
-/**
- * Add the correct vertical alignment in Chrome, Firefox, and Opera.
- */
-progress {
-  vertical-align: baseline; }
-
-/**
- * Add the correct display in IE 10-.
- * 1. Add the correct display in IE.
- */
-template,
-[hidden] {
-  display: none; }
-
-/* Links
-   ========================================================================== */
-/**
- * 1. Remove the gray background on active links in IE 10.
- * 2. Remove gaps in links underline in iOS 8+ and Safari 8+.
- */
-a {
-  background-color: transparent;
-  /* 1 */
-  -webkit-text-decoration-skip: objects;
-  /* 2 */ }
-
-/**
- * Remove the outline on focused links when they are also active or hovered
- * in all browsers (opinionated).
- */
-a:active,
-a:hover {
-  outline-width: 0; }
-
-/* Text-level semantics
-   ========================================================================== */
-/**
- * 1. Remove the bottom border in Firefox 39-.
- * 2. Add the correct text decoration in Chrome, Edge, IE, Opera, and Safari.
- */
-abbr[title] {
-  border-bottom: none;
-  /* 1 */
-  text-decoration: underline;
-  /* 2 */
-  text-decoration: underline dotted;
-  /* 2 */ }
-
-/**
- * Prevent the duplicate application of `bolder` by the next rule in Safari 6.
- */
-b,
-strong {
-  font-weight: inherit; }
-
-/**
- * Add the correct font weight in Chrome, Edge, and Safari.
- */
-b,
-strong {
-  font-weight: bolder; }
-
-/**
- * Add the correct font style in Android 4.3-.
- */
-dfn {
-  font-style: italic; }
-
-/**
- * Correct the font size and margin on `h1` elements within `section` and
- * `article` contexts in Chrome, Firefox, and Safari.
- */
-h1 {
-  font-size: 2em;
-  margin: 0.67em 0; }
-
-/**
- * Add the correct background and color in IE 9-.
- */
-mark {
-  background-color: #ff0;
-  color: #000; }
-
-/**
- * Add the correct font size in all browsers.
- */
-small {
-  font-size: 80%; }
-
-/**
- * Prevent `sub` and `sup` elements from affecting the line height in
- * all browsers.
- */
-sub,
-sup {
-  font-size: 75%;
-  line-height: 0;
-  position: relative;
-  vertical-align: baseline; }
-
-sub {
-  bottom: -0.25em; }
-
-sup {
-  top: -0.5em; }
-
-/* Embedded content
-   ========================================================================== */
-/**
- * Remove the border on images inside links in IE 10-.
- */
-img {
-  border-style: none; }
-
-/**
- * Hide the overflow in IE.
- */
-svg:not(:root) {
-  overflow: hidden; }
-
-/* Grouping content
-   ========================================================================== */
-/**
- * 1. Correct the inheritance and scaling of font size in all browsers.
- * 2. Correct the odd `em` font sizing in all browsers.
- */
-code,
-kbd,
-pre,
-samp {
-  font-family: monospace, monospace;
-  /* 1 */
-  font-size: 1em;
-  /* 2 */ }
-
-/**
- * Add the correct margin in IE 8.
- */
-figure {
-  margin: 1em 40px; }
-
-/**
- * 1. Add the correct box sizing in Firefox.
- * 2. Show the overflow in Edge and IE.
- */
-hr {
-  box-sizing: content-box;
-  /* 1 */
-  height: 0;
-  /* 1 */
-  overflow: visible;
-  /* 2 */ }
-
-/* Forms
-   ========================================================================== */
-/**
- * 1. Change font properties to `inherit` in all browsers (opinionated).
- * 2. Remove the margin in Firefox and Safari.
- */
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  /* 1 */
-  margin: 0;
-  /* 2 */ }
-
-/**
- * Restore the font weight unset by the previous rule.
- */
-optgroup {
-  font-weight: bold; }
-
-/**
- * Show the overflow in IE.
- * 1. Show the overflow in Edge.
- */
-button,
-input {
-  /* 1 */
-  overflow: visible; }
-
-/**
- * Remove the inheritance of text transform in Edge, Firefox, and IE.
- * 1. Remove the inheritance of text transform in Firefox.
- */
-button,
-select {
-  /* 1 */
-  text-transform: none; }
-
-/**
- * 1. Prevent a WebKit bug where (2) destroys native `audio` and `video`
- *    controls in Android 4.
- * 2. Correct the inability to style clickable types in iOS and Safari.
- */
-button,
-html [type="button"],
-[type="reset"],
-[type="submit"] {
-  -webkit-appearance: button;
-  /* 2 */ }
-
-/**
- * Remove the inner border and padding in Firefox.
- */
-button::-moz-focus-inner,
-[type="button"]::-moz-focus-inner,
-[type="reset"]::-moz-focus-inner,
-[type="submit"]::-moz-focus-inner {
-  border-style: none;
-  padding: 0; }
-
-/**
- * Restore the focus styles unset by the previous rule.
- */
-button:-moz-focusring,
-[type="button"]:-moz-focusring,
-[type="reset"]:-moz-focusring,
-[type="submit"]:-moz-focusring {
-  outline: 1px dotted ButtonText; }
-
-/**
- * Change the border, margin, and padding in all browsers (opinionated).
- */
-fieldset {
-  border: 1px solid #c0c0c0;
-  margin: 0 2px;
-  padding: 0.35em 0.625em 0.75em; }
-
-/**
- * 1. Correct the text wrapping in Edge and IE.
- * 2. Correct the color inheritance from `fieldset` elements in IE.
- * 3. Remove the padding so developers are not caught out when they zero out
- *    `fieldset` elements in all browsers.
- */
-legend {
-  box-sizing: border-box;
-  /* 1 */
-  color: inherit;
-  /* 2 */
-  display: table;
-  /* 1 */
+.email-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: fit-content;
   max-width: 100%;
-  /* 1 */
-  padding: 0;
-  /* 3 */
-  white-space: normal;
-  /* 1 */ }
+  padding: clamp(.8rem, 3vw, 1.4rem);
+  border: 1px solid #c4cef8;
+  border-radius: .5rem;
+  background: white;
+}
+.email-card > div { min-width: 0; }
+.email-icon { flex: 0 0 1.5rem; width: 1.5rem; margin-top: .2rem; color: var(--accent); }
+#email-address { margin: 0 0 .75rem; font-weight: 750; overflow-wrap: anywhere; }
+.email-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.email-actions .button { font-family: inherit; cursor: pointer; }
+.email-actions .button:not(.button-outline) { color: white; }
+.email-actions .button[hidden] { display: none; }
+#email-status { min-height: 1.6em; margin: .4rem 0 .6rem; color: var(--muted); }
+.links { gap: .65rem; }
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .7rem;
+  border: 1px solid #c4cef8;
+  border-radius: .35rem;
+  background: white;
+  text-decoration: none;
+}
+.links a:hover { border-color: var(--accent); }
+.links img { border-radius: .2rem; }
 
-/**
- * Remove the default vertical scrollbar in IE.
- */
-textarea {
-  overflow: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero-grid > div:first-child { animation: enter .55s ease-out both; }
+  .portrait-panel { animation: enter .65s .12s ease-out both; }
+  .reveal { animation: enter .55s ease-out; }
+  .button, .card, .links a { transition: background-color .18s, border-color .18s, transform .18s; }
+  .button:hover, .card:hover, .links a:hover { transform: translateY(-2px); }
 
-/**
- * 1. Add the correct box sizing in IE 10-.
- * 2. Remove the padding in IE 10-.
- */
-[type="checkbox"],
-[type="radio"] {
-  box-sizing: border-box;
-  /* 1 */
-  padding: 0;
-  /* 2 */ }
+  @keyframes enter {
+    from { opacity: .35; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
 
-/**
- * Correct the cursor style of increment and decrement buttons in Chrome.
- */
-[type="number"]::-webkit-inner-spin-button,
-[type="number"]::-webkit-outer-spin-button {
-  height: auto; }
-
-/**
- * 1. Correct the odd appearance in Chrome and Safari.
- * 2. Correct the outline style in Safari.
- */
-[type="search"] {
-  -webkit-appearance: textfield;
-  /* 1 */
-  outline-offset: -2px;
-  /* 2 */ }
-
-/**
- * Remove the inner padding and cancel buttons in Chrome and Safari on OS X.
- */
-[type="search"]::-webkit-search-cancel-button,
-[type="search"]::-webkit-search-decoration {
-  -webkit-appearance: none; }
-
-/**
- * Correct the text style of placeholders in Chrome, Edge, and Safari.
- */
-::-webkit-input-placeholder {
-  color: inherit;
-  opacity: 0.54; }
-
-/**
- * 1. Correct the inability to style clickable types in iOS and Safari.
- * 2. Change font properties to `inherit` in Safari.
- */
-::-webkit-file-upload-button {
-  -webkit-appearance: button;
-  /* 1 */
-  font: inherit;
-  /* 2 */ }
-
-html {
-  width: 100%;
-  height: 100%; }
-  html head {
-    width: 0;
-    height: 0; }
-  html body {
-    width: 100%;
-    height: 100%;
-    font-family: "Lato", sans-serif; }
-    html body div.nojs-div {
-      display: none;
-      background-color: black;
-      color: white;
-      font-size: 20pt;
-      padding: 6pt;
-      text-align: center;
-      position: fixed;
-      width: 100%; }
-      html body div.nojs-div.nojs {
-        display: block; }
-    html body div#background {
-      display: block;
-      position: fixed;
-      z-index: -5;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(#0270f0, #014696) #0270f0; }
-
-#button-hamburger {
-  display: none; }
-
-#buttons {
-  display: block;
-  position: fixed;
-  list-style-type: none;
-  right: 5pt;
-  top: 20%;
-  z-index: 200; }
-  #buttons li {
-    box-sizing: border-box;
-    transition: all 200ms;
-    cursor: pointer;
-    margin: 2pt 0;
-    float: right;
-    clear: both;
-    width: 36pt;
-    height: 36pt;
-    white-space: nowrap;
-    display: block;
-    overflow: hidden;
-    border-radius: 18pt;
-    box-shadow: 0 1pt 3pt rgba(0, 0, 0, 0.4);
-    background-color: white; }
-  #buttons a {
-    display: block;
-    text-decoration: none; }
-    #buttons a span {
-      display: inline-block;
-      height: 12pt; }
-      #buttons a span.image {
-        width: 36pt;
-        height: 36pt; }
-        #buttons a span.image img {
-          width: 24pt;
-          height: 24pt;
-          padding: 6pt; }
-      #buttons a span.title {
-        font-size: 14pt;
-        text-align: center;
-        width: 60pt;
-        display: inline;
-        top: -14pt;
-        position: relative;
-        left: 6pt;
-        color: black; }
-  #buttons li:hover {
-    width: 120pt; }
-
-#title {
-  padding-top: 10%;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
-  #title .title-light {
-    color: #6eb8f5;
-    font-size: 28pt; }
-  #title .title-heavy {
-    color: #ebf8ff;
-    font-size: 48pt; }
-  #title .title {
-    font-family: "Marck Script", cursive;
-    text-align: center;
-    margin: 10pt; }
-    @supports (animation-name: test) {
-      #title .title {
-        opacity: 0;
-        animation: title-fade 1s ease-in forwards; } }
-
-@keyframes title-fade {
-  from {
-    opacity: 0; }
-  to {
-    opacity: 1; } }
-#about {
-  width: 100%;
-  min-height: 100%;
-  display: block;
-  overflow: hidden; }
-  #about #about-top {
-    height: 40pt;
-    display: block; }
-  #about #about-container {
-    width: 800pt;
-    height: fit-content;
-    margin: 120pt auto;
-    border-radius: 2pt;
-    line-height: 1.5; }
-    @supports (animation-name: test) {
-      #about #about-container {
-        animation-name: about-fade;
-        animation-duration: 600ms;
-        animation-play-state: paused;
-        animation-fill-mode: forwards;
-        animation-timing-function: ease-in;
-        opacity: 0; } }
-    #about #about-container.nojs {
-      animation-play-state: running; }
-    #about #about-container h1 {
-      text-align: center;
-      background-color: transparent;
-      color: #b0d0eb;
-      margin: 0;
-      padding: 2.5% 10%; }
-    #about #about-container #about-content {
-      text-align: center;
-      color: #2c2c2c;
-      background-color: transparent;
-      width: 80%;
-      margin: 0 auto; }
-      #about #about-container #about-content #img-container {
-        display: block; }
-        #about #about-container #about-content #img-container img {
-          display: block;
-          width: 20%;
-          background-color: #f9f9f9;
-          border-radius: 50%;
-          box-shadow: 0 3px 5px rgba(0, 0, 0, 0.15);
-          margin: 25pt auto; }
-      #about #about-container #about-content #p-container {
-        display: block;
-        background-color: #f9f9f9;
-        box-shadow: 0 3px 5px rgba(0, 0, 0, 0.15);
-        border-radius: 2pt;
-        width: 80%;
-        padding: 2% 4%;
-        text-align: left;
-        margin: 2% auto; }
-        #about #about-container #about-content #p-container p {
-          font-size: 14pt;
-          margin: 0; }
-    #about #about-container footer {
-      clear: both; }
-
-@keyframes about-fade {
-  from {
-    opacity: 0;
-    transform: scale(0.5); }
-  to {
-    opacity: 1;
-    transform: scale(1); } }
-#projects {
-  width: 100%;
-  overflow: hidden; }
-  #projects h1 {
-    color: #b0d0eb;
-    text-align: center;
-    padding: 20pt;
-    text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2); }
-  #projects div.nojs-div {
-    display: none;
-    width: 50%;
-    margin: 0 auto; }
-  #projects div.nojs-div.nojs {
-    display: block; }
-  #projects #project-container {
-    width: 720pt;
-    margin: auto; }
-    #projects #project-container.nojs {
-      display: none; }
-    #projects #project-container .project {
-      display: inline-block;
-      width: 140pt;
-      height: 140pt;
-      margin: 20pt;
-      overflow-y: hidden;
-      overflow-x: hidden;
-      box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.4);
-      transition: all 100ms ease-in;
-      border-radius: 2px; }
-      @supports (animation-name: test) {
-        #projects #project-container .project {
-          animation-name: project-appear;
-          animation-duration: 800ms;
-          animation-timing-function: ease-in;
-          animation-fill-mode: forwards;
-          animation-play-state: paused;
-          opacity: 0; } }
-      #projects #project-container .project:hover {
-        box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.8); }
-        #projects #project-container .project:hover img {
-          width: 160pt;
-          height: 160pt;
-          margin: -10pt;
-          filter: grayscale(0); }
-      #projects #project-container .project img {
-        display: block;
-        width: 140pt;
-        height: 140pt;
-        transition: all 180ms ease;
-        filter: grayscale(0.6);
-        z-index: 1; }
-      #projects #project-container .project p {
-        z-index: 9999;
-        background-color: rgba(0, 0, 0, 0.6);
-        position: absolute;
-        display: block;
-        margin: 0;
-        width: 140pt;
-        height: 24pt;
-        padding: 4pt;
-        box-sizing: border-box;
-        transition: all 300ms ease;
-        text-align: center;
-        color: white; }
-
-@keyframes project-appear {
-  from {
-    opacity: 0;
-    transform: translateX(100px); }
-  to {
-    opacity: 1;
-    transform: translateX(0px); } }
-#contact {
-  width: 100%;
-  height: 100%; }
-  #contact h1 {
-    color: #b0d0eb;
-    text-align: center;
-    padding: 20pt;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
-  #contact h2 {
-    font-family: "Marck Script", cursive;
-    text-align: center;
-    font-size: 28pt;
-    color: #b0d0eb;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
-  #contact h3 {
-    text-align: center;
-    font-size: 16pt;
-    color: #ebf8ff;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
-    #contact h3 a {
-      color: inherit;
-      text-decoration: inherit;
-      transition: all 180ms ease; }
-      #contact h3 a:hover {
-        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-        color: #b0d0eb; }
-  #contact ul {
-    list-style-type: none;
-    text-align: center;
-    padding: 0;
-    margin: 0; }
-    #contact ul li {
-      display: inline-block;
-      background-color: transparent;
-      margin: 0 5pt;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-      border-radius: 50%;
-      overflow: hidden;
-      width: 36pt;
-      height: 36pt;
-      transition: all 180ms ease; }
-      #contact ul li:hover {
-        filter: brightness(80%); }
-      #contact ul li a {
-        display: block; }
-        #contact ul li a img {
-          width: 36pt;
-          height: 36pt;
-          border-radius: 50%; }
-
-@media screen and (max-width: 1200px) {
-  #about > #about-container {
-    width: 80%; } }
-@media screen and (max-width: 960px) {
-  #about #about-container {
-    margin: 0 auto;
-    animation-name: none;
-    opacity: 1;
-    text-align: center; }
-    #about #about-container h1 {
-      width: 80%;
-      margin: 0 auto; }
-    #about #about-container #about-content #img-container img {
-      width: 30%; }
-
-  #projects #project-container {
-    width: 720px; } }
-@media screen and (max-width: 480px) {
-  #title {
-    padding-top: 20%; }
-    #title .title-light {
-      font-size: 18pt; }
-    #title .title-heavy {
-      font-size: 24pt; }
-
-  #button-hamburger {
-    display: block;
-    position: fixed;
-    width: 48px;
-    height: 48px;
-    top: 8pt;
-    right: 4pt;
-    z-index: 250;
-    border-radius: 50%;
-    box-shadow: 0 1pt 3pt rgba(0, 0, 0, 0.4);
-    background-color: white; }
-
-  #button-hamburger > img {
-    width: 24pt;
-    height: 24pt;
-    padding: 6pt; }
-
-  #buttons {
-    display: block;
-    position: fixed;
-    list-style-type: none;
-    z-index: 200;
-    right: 4pt;
-    top: 36pt;
-    transition: all 240ms; }
-    #buttons.off li {
-      position: absolute;
-      top: -36pt;
-      right: 0;
-      opacity: 0; }
-    #buttons.on li {
-      position: relative;
-      top: 0;
-      right: 0;
-      opacity: 1; }
-    #buttons li:hover {
-      width: 36pt; }
-
-  #about #about-container {
-    margin: 0 auto;
-    width: 80%;
-    animation-name: none;
-    opacity: 1; }
-    #about #about-container h1 {
-      width: 80%;
-      margin: 0 auto; }
-    #about #about-container #about-content {
-      width: 100%;
-      display: block; }
-      #about #about-container #about-content #img-container {
-        display: block;
-        margin: 0 auto; }
-      #about #about-container #about-content #p-container {
-        display: block;
-        margin: 0 auto; }
-        #about #about-container #about-content #p-container p {
-          font-size: 11pt;
-          padding: 5%;
-          width: 90%;
-          margin: 0; }
-
-  #projects #project-container {
-    width: 180pt;
-    margin: 0 auto; } }
+.contribution { margin-top: 2rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .4rem; background: white; }
+.contribution h3 { margin: .5rem 0; font-size: 1.5rem; }
+.contribution > p:not(.eyebrow) { max-width: 75ch; color: var(--muted); }

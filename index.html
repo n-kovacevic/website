@@ -1,1 +1,141 @@
-<!DOCTYPE html><html id="nojs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,maximum-scale=1,minimum-scale=1"><meta name="theme-color" content="#0270f0"><link rel="stylesheet" href="style.min.css"><link rel="shortcut icon" type="image/x-icon" href="res/favicon.ico"><script src="https://code.jquery.com/jquery-3.0.0.min.js" integrity="sha256-JmvOoLtYsmqlsWxa7mDSLMwa6dZ9rrIdtrrVYRnDRH0=" crossorigin="anonymous"></script><script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script><link href="https://fonts.googleapis.com/css?family=Marck+Script&amp;subset=latin-ext" rel="stylesheet" type="text/css"><link href="https://fonts.googleapis.com/css?family=Lato:400,700&amp;subset=latin-ext" rel="stylesheet" type="text/css"><title>Nikola Kovacevic</title></head><body><div id="background"></div><div class="nojs-div nojs">For best experience enable javascript.</div><div id="button-hamburger"><img src="res/icon_menu.svg"></div><ul class="off" id="buttons"><li class="active"><a id="home_button" href="#title"><span class="image"><img src="res/icon_home.svg"></span><span class="title">Home</span></a></li><li><a id="about_button" href="#about"><span class="image"><img src="res/icon_about.svg"></span><span class="title">About</span></a></li><li><a id="projects_button" href="#projects"><span class="image"><img src="res/icon_projects.svg"></span><span class="title">Projects</span></a></li><li><a id="contact_button" href="#contact"><span class="image"><img src="res/icon_contact.svg"></span><span class="title">Contact</span></a></li></ul><div id="title"><p class="title title-light">Hello I am</p><p class="title title-heavy">Nikola Kovačević</p><p class="title title-light">a Programmer</p></div><div id="about"><span id="about-top"></span><div class="nojs" id="about-container"><h1>About</h1><div id="about-content"><div id="img-container"><img src="res/avatar.png"></div><div id="p-container"><p>Bachelor of informatics. <br> Employed as Software Engineer for IGT Global Services Limited. <br> In free time working on personal projects.</p></div><footer></footer></div></div></div><div id="projects"><h1>Projects</h1><div class="nojs-div nojs">Enable javascript for AngularJS to work.</div><div id="project-container" ng-app="projectsApp" ng-controller="projectsController"><div class="project" ng-repeat="project in projects track by $index" style="animation-delay: {{ $index*180 }}ms"><a href="{{ project.link }}"><p>{{ project.title }}</p><img ng-src="res/projects/{{ project.img }}" alt="{{ project.alt }}"></a></div></div></div><div id="contact"><h1>Contact</h1><h2>Email:</h2><h3><a href="mailto:contact@nkovacevic.com">contact@nkovacevic.com</a></h3><h2><ul><li><a href="https://facebook.com/nkg5.rs"><img src="res/social-facebook.svg"></a></li><li><a href="https://github.com/n-kovacevic"><img src="res/social-github.svg"></a></li><li><a href="https://www.linkedin.com/in/nikola-kova%C4%8Devi%C4%87-bb545310a"><img src="res/social-linkedin.svg"></a></li></ul></h2></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="{{htmlLang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#f7f7f4">
+  <script src="{{assetPrefix}}locale.js"></script>
+  <title>Nikola Kovačević · {{role}}</title>
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="en" href="https://nkovacevic.com/">
+  <link rel="alternate" hreflang="sr-Latn" href="https://nkovacevic.rs/">
+  <link rel="alternate" hreflang="x-default" href="https://nkovacevic.com/">
+  <link rel="icon" href="{{assetPrefix}}res/favicon.ico">
+  <link rel="stylesheet" href="{{assetPrefix}}style.css">
+</head>
+<body>
+  <a class="skip" href="#main">{{skip}}</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#title" aria-label="{{home}}"><span aria-hidden="true">NK<span class="brand-dot">.</span></span></a>
+      <nav aria-label="{{navigation}}">
+        <a href="#about">{{about}}</a>
+        <a href="#projects">{{projects}}</a>
+        <a href="#open-source">Open source</a>
+        <a href="#contact">{{contact}}</a>
+        <a class="locale" href="{{switchHref}}" lang="{{switchLang}}" hreflang="{{switchLang}}" aria-label="{{switchLabel}}">{{switchText}}</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="hero" id="title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">{{personal}}</p>
+          <h1>Nikola Kovačević</h1>
+          <p class="lede">{{role}}</p>
+          <p class="intro">{{intro}}</p>
+          <div class="hero-actions">
+            <a class="button" href="#projects">{{viewProjects}} <span aria-hidden="true">↘</span></a>
+            <a class="button button-outline" href="#contact">{{contactMe}} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="portrait-panel">
+          <img class="portrait" src="{{assetPrefix}}res/portrait.jpg?v=11" alt="Nikola Kovačević" width="886" height="886">
+        </div>
+      </div>
+    </div>
+    <section class="about" id="about">
+      <div class="wrap">
+        <h2>{{about}}</h2>
+        <dl class="about-details">
+          <div>
+            <dt>{{education}}</dt>
+            <dd>{{degree}}</dd>
+          </div>
+          <div>
+            <dt>{{experience}}</dt>
+            <dd><span lang="en">Release Engineer</span>, <span lang="en">Backend Developer</span>, {{teamLead}}</dd>
+          </div>
+          <div>
+            <dt>{{interests}}</dt>
+            <dd>{{hobbies}}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+    <section id="projects">
+      <div class="wrap">
+        <h2>{{projects}}</h2>
+        <ul class="cards">
+          <li><a class="card" href="https://n-kovacevic.github.io/Server-Switcher/">
+            <div class="project-image"><img src="{{assetPrefix}}res/projects/serverswitcher.png" alt="" loading="lazy"></div>
+            <span><small aria-hidden="true">01</small>Server Switcher</span>
+          </a></li>
+          <li><a class="card" href="https://n-kovacevic.github.io/Clip-Planet/">
+            <div class="project-image"><img src="{{assetPrefix}}res/projects/iswd.jpg" alt="" loading="lazy"></div>
+            <span><small aria-hidden="true">02</small>Clip Planet</span>
+          </a></li>
+          <li><a class="card" href="https://bitbucket.org/nkg5/chat-for-osu">
+            <div class="project-image"><img src="{{assetPrefix}}res/projects/chat.jpg" alt="" loading="lazy"></div>
+            <span><small aria-hidden="true">03</small>Chat for osu!</span>
+          </a></li>
+          <li><a class="card" href="https://n-kovacevic.github.io/Fear-of-the-Dark/">
+            <div class="project-image"><img src="{{assetPrefix}}res/projects/fotd.png" alt="" loading="lazy"></div>
+            <span><small aria-hidden="true">04</small>Fear of the Dark</span>
+          </a></li>
+          <li><a class="card" href="https://n-kovacevic.github.io/FileSorter/">
+            <div class="project-image"><img src="{{assetPrefix}}res/projects/fsorter.png" alt="" loading="lazy"></div>
+            <span><small aria-hidden="true">05</small>File Sorter</span>
+          </a></li>
+          <li><a class="card" href="https://github.com/n-kovacevic/django_blog">
+            <div class="project-image"><img src="{{assetPrefix}}res/projects/django-blog.svg" alt="" width="1200" height="600" loading="lazy"></div>
+            <span><small aria-hidden="true">06</small>Django Blog</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+    <section id="open-source">
+      <div class="wrap">
+        <h2>{{contributions}}</h2>
+        <article class="contribution">
+          <p class="eyebrow">Java · IntelliJ Platform</p>
+          <h3>TFS Integration</h3>
+          <p>{{contributionDescription}}</p>
+          <div class="links">
+            <a href="https://github.com/n-kovacevic/tfsIntegration">{{myFork}} <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/JetBrains/tfsIntegration">{{original}} <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2>{{contact}}</h2>
+        <p>{{contactIntro}}</p>
+        <div class="email-card">
+          <svg class="email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m4 7 8 6 8-6"/>
+          </svg>
+          <div>
+            <p id="email-address">contact@nkovacevic.com</p>
+            <div class="email-actions">
+              <a class="button" href="mailto:contact@nkovacevic.com">{{sendEmail}} <span aria-hidden="true">↗</span></a>
+              <button class="button button-outline" id="copy-email" type="button" data-success="{{copySuccess}}" data-error="{{copyError}}" hidden>{{copyEmail}}</button>
+            </div>
+          </div>
+        </div>
+        <p id="email-status" role="status"></p>
+        <ul class="links">
+          <li><a href="https://github.com/n-kovacevic"><img src="{{assetPrefix}}res/social-github.svg" width="24" height="24" alt="">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/nikola-kova%C4%8Devi%C4%87-bb545310a"><img src="{{assetPrefix}}res/social-linkedin.svg" width="24" height="24" alt="">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Nikola Kovačević</div></footer>
+  <script src="{{assetPrefix}}site.js" defer></script>
+</body>
+</html>
